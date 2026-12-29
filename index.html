@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DIGICAT WORLD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- TOP BAR (Minimal & Non-intrusive) -->
+    <div id="top-hud" class="hidden">
+      <div class="hud-left">
+        <span id="hud-name">Khai</span>
+        <span id="hud-cat">Bara</span>
+      </div>
+      <div class="hud-right">
+        <button id="btn-lang-top" class="mini-btn" title="Language">BM</button>
+        <button id="btn-audio" class="mini-btn" title="Audio">🔊</button>
+        <button id="btn-controls-toggle" class="mini-btn" title="Buttons">⊞</button>
+        <button id="btn-menu" class="mini-btn" title="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- MAIN CANVAS (Portrait Mobile Optimized) -->
+    <canvas id="gameCanvas" width="360" height="640"></canvas>
+
+    <!-- CONTEXTUAL / OPTIONAL TRANSPARENT ACTION BUTTONS -->
+    <div id="context-bar" class="hidden">
+      <button id="btn-interact" class="ctx-btn hidden">INTERACT</button>
+      <button id="btn-battle-atk" class="ctx-btn hidden">ATTACK</button>
+      <button id="btn-battle-skl" class="ctx-btn hidden">SKILL</button>
+      <button id="btn-battle-heal" class="ctx-btn hidden">FEED/HEAL</button>
+    </div>
+
+    <!-- OPTIONAL TRANSPARENT D-PAD (Hidden by default, toggle via top-hud ⊞) -->
+    <div id="dpad" class="hidden">
+      <button data-dir="up" class="dp up">▲</button>
+      <button data-dir="left" class="dp left">◄</button>
+      <button data-dir="right" class="dp right">►</button>
+      <button data-dir="down" class="dp down">▼</button>
+    </div>
+
+    <!-- TITLE SCREEN OVERLAY -->
+    <div id="screen-title" class="overlay">
+      <div class="title-card">
+        <div class="lang-row">
+          <button class="pill-btn active" data-lang="bm">BM</button>
+          <button class="pill-btn" data-lang="en">EN</button>
+        </div>
+        <h1 class="pixel-title">DIGICAT<br/>WORLD</h1>
+        <p class="subtitle" id="txt-subtitle">Pulau Kristal Terapung</p>
+        <button id="btn-new-game" class="primary-btn">MULA BARU</button>
+        <button id="btn-continue" class="secondary-btn hidden">SAMBUNG</button>
+      </div>
+    </div>
+
+    <!-- CHARACTER & CAT SELECT OVERLAY -->
+    <div id="screen-select" class="overlay hidden">
+      <div class="select-card">
+        <h2 id="txt-select-title">PILIH WATAK & KUCING</h2>
+        <div class="select-section">
+          <label id="txt-label-player">Pemain (Tamer)</label>
+          <div id="player-grid" class="grid-list"></div>
+          <div id="player-stats-box" class="stat-preview"></div>
+        </div>
+        <div class="select-section">
+          <label id="txt-label-cat">Kucing Permulaan</label>
+          <div id="cat-grid" class="grid-list"></div>
+          <div id="cat-stats-box" class="stat-preview"></div>
+        </div>
+        <button id="btn-start-world" class="primary-btn">MASUK DUNIA</button>
+      </div>
+    </div>
+
+    <!-- DIALOGUE / STORY OVERLAY -->
+    <div id="dialogue-box" class="hidden">
+      <div id="dialogue-speaker">Crystal Elder</div>
+      <div id="dialogue-text">...</div>
+      <div id="dialogue-hint">Tap ▼</div>
+    </div>
+
+    <!-- PAUSE / SAVE / CARE MENU -->
+    <div id="screen-menu" class="overlay hidden">
+      <div class="menu-card">
+        <h3 id="txt-menu-title">MENU</h3>
+        <div id="menu-stats" class="stat-preview"></div>
+        <button id="btn-feed" class="secondary-btn">Bagi Makan Ikan (+HP/Mood)</button>
+        <button id="btn-rest" class="secondary-btn">Rehat di Khemah (+HP/MP)</button>
+        <button id="btn-story-next" class="secondary-btn">Lihat Misi / Bab</button>
+        <button id="btn-save" class="primary-btn">Simpan (Local Save)</button>
+        <button id="btn-close-menu" class="secondary-btn">Tutup</button>
+        <p id="save-status" class="tiny-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
